@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول — OMAR BRO HOST</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #040812;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        #stars-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+        }
+        .login-card {
+            background: rgba(15, 25, 45, 0.95);
+            border: 2px solid #00d4ff;
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        .logo-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #00d4ff, #0066ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 48px;
+        }
+        .logo-name {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d4ff, #0066ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .form-group input:focus {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+        }
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00d4ff, #0066ff);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: 900;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+        .error-msg {
+            display: none;
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid #ff4444;
+            color: #ff6666;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        .register-link a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        #registerForm {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        .register-title {
+            color: #00d4ff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .btn-register {
+            background: linear-gradient(135deg, #00ff88, #00aa55);
+        }
+        .btn-cancel {
+            background: rgba(255, 68, 68, 0.2);
+            margin-top: 10px;
+            color: #ff6666;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            font-size: 12px;
+            color: #8899aa;
+        }
+        @media (max-width: 600px) {
+            .login-card { padding: 30px 25px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="stars-canvas"></canvas>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo-img">🚀</div>
+                <div class="logo-name">OMAR BRO HOST</div>
+            </div>
+
+            <div class="error-msg" id="errorMsg"></div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="اسم المستخدم" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="كلمة المرور" required>
+                </div>
+                <button type="submit" class="btn-login">🚀 دخول</button>
+            </form>
+
+            <div class="register-link">
+                <a onclick="showRegister()">➕ ليس لديك حساب؟ إنشاء حساب جديد</a>
+            </div>
+
+            <!-- نموذج إنشاء حساب (مخفي في البداية) -->
+            <div id="registerForm" style="display: none;">
+                <div class="register-title">✨ إنشاء حساب جديد</div>
+                <div class="form-group">
+                    <input type="text" id="regUsername" placeholder="اسم المستخدم">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="regPassword" placeholder="كلمة المرور">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="regConfirmPassword" placeholder="تأكيد كلمة المرور">
+                </div>
+                <button class="btn-login btn-register" onclick="registerUser()">✅ إنشاء الحساب</button>
+                <button class="btn-login btn-cancel" onclick="hideRegister()">✖ إلغاء</button>
+            </div>
+
+            <div class="footer">
+                © 2026 OMAR BRO HOST | جميع الحقوق محفوظة
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تسجيل الدخول
+        document.getElementById('loginForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password})
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    errorMsg.style.display = 'block';
+                    errorMsg.textContent = '❌ ' + data.message;
+                    setTimeout(() => errorMsg.style.display = 'none', 3000);
+                }
+            } catch (err) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = '❌ خطأ في الاتصال بالخادم';
+                setTimeout(() => errorMsg.style.display = 'none', 3000);
+            }
+        };
+
+        // إظهار نموذج التسجيل
+        function showRegister() {
+            document.getElementById('registerForm').style.display = 'block';
+        }
+
+        // إخفاء نموذج التسجيل
+        function hideRegister() {
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('regUsername').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regConfirmPassword').value = '';
+        }
+
+        // إنشاء حساب جديد
+        async function registerUser() {
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirmPassword').value;
+            const errorMsg = document.getElementById('errorMsg');
+            
+            if (!username || !password) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = '❌ الرجاء إدخال اسم المستخدم وكلمة المرور';
+                setTimeout(() => errorMsg.style.display = 'none', 3000);
+                return;
+            }
+            
+            if (password !== confirm) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = '❌ كلمة المرور غير متطابقة';
+                setTimeout(() => errorMsg.style.display = 'none', 3000);
+                return;
+            }
+            
+            if (password.length < 4) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = '❌ كلمة المرور يجب أن تكون 4 أحرف على الأقل';
+                setTimeout(() => errorMsg.style.display = 'none', 3000);
+                return;
+            }
+            
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username, password})
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    errorMsg.style.display = 'block';
+                    errorMsg.style.background = 'rgba(0,255,136,0.1)';
+                    errorMsg.style.borderColor = '#00ff88';
+                    errorMsg.style.color = '#00ff88';
+                    errorMsg.textContent = '✅ ' + data.message + ' يمكنك الآن تسجيل الدخول';
+                    hideRegister();
+                    setTimeout(() => {
+                        errorMsg.style.display = 'none';
+                        errorMsg.style.background = '';
+                        errorMsg.style.borderColor = '';
+                        errorMsg.style.color = '';
+                    }, 3000);
+                } else {
+                    errorMsg.style.display = 'block';
+                    errorMsg.textContent = '❌ ' + data.message;
+                    setTimeout(() => errorMsg.style.display = 'none', 3000);
+                }
+            } catch(err) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = '❌ خطأ في الاتصال بالخادم';
+                setTimeout(() => errorMsg.style.display = 'none', 3000);
+            }
+        }
+
+        // خلفية النجوم
+        (function() {
+            const canvas = document.getElementById('stars-canvas');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            const NUM_STARS = 180;
+            
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            function initStars() {
+                stars = [];
+                for (let i = 0; i < NUM_STARS; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 1.8 + 0.3,
+                        alpha: Math.random() * 0.7 + 0.3,
+                        speed: Math.random() * 0.3 + 0.05,
+                        twinkle: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+            
+            function drawStars() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+                grad.addColorStop(0, '#040812');
+                grad.addColorStop(0.5, '#0a1428');
+                grad.addColorStop(1, '#0d1f3c');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                stars.forEach(s => {
+                    s.twinkle += 0.02;
+                    const alpha = s.alpha * (0.6 + 0.4 * Math.sin(s.twinkle));
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(200, 230, 255, ${alpha})`;
+                    ctx.fill();
+                    s.y += s.speed;
+                    if (s.y > canvas.height) {
+                        s.y = 0;
+                        s.x = Math.random() * canvas.width;
+                    }
+                });
+            }
+            
+            function animate() {
+                drawStars();
+                requestAnimationFrame(animate);
+            }
+            
+            window.addEventListener('resize', () => { resize(); initStars(); });
+            resize();
+            initStars();
+            animate();
+        })();
+    </script>
+</body>
+</html>
