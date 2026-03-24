@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>لوحة التحكم — ZAEM PRO HOST</title>
+    <title>لوحة التحكم — OMAR BRO HOST</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -14,8 +14,6 @@
             min-height: 100vh;
             overflow-x: hidden;
         }
-
-        /* خلفية النجوم المتحركة */
         #stars-canvas {
             position: fixed;
             top: 0; left: 0;
@@ -23,9 +21,7 @@
             z-index: 0;
             pointer-events: none;
         }
-
         .topbar, .container { position: relative; z-index: 1; }
-
         .topbar {
             background: rgba(15, 25, 45, 0.97);
             border-bottom: 2px solid rgba(0, 212, 255, 0.25);
@@ -38,8 +34,6 @@
             z-index: 100;
             backdrop-filter: blur(10px);
         }
-
-        /* Toast رسائل تفاعلية */
         .toast {
             position: fixed;
             top: 20px;
@@ -51,7 +45,6 @@
             padding: 14px 28px;
             border-radius: 12px;
             z-index: 9999;
-            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
             display: none;
             font-size: 14px;
             font-weight: 700;
@@ -59,11 +52,10 @@
             max-width: 90vw;
             text-align: center;
         }
-        .toast.success { border-color: #00ff88; box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3); }
-        .toast.error { border-color: #ff4444; box-shadow: 0 10px 40px rgba(255, 68, 68, 0.3); }
-        .toast.warning { border-color: #ffaa00; box-shadow: 0 10px 40px rgba(255, 170, 0, 0.3); }
+        .toast.success { border-color: #00ff88; }
+        .toast.error { border-color: #ff4444; }
+        .toast.warning { border-color: #ffaa00; }
         @keyframes slideDown { from { top: -60px; opacity: 0; } to { top: 20px; opacity: 1; } }
-
         .logo { font-size: 20px; font-weight: 900; color: #00d4ff; display: flex; align-items: center; gap: 8px; }
         .topbar-right { display: flex; gap: 12px; align-items: center; }
         .user-info { color: #8899aa; font-size: 13px; }
@@ -79,9 +71,7 @@
             font-family: 'Tajawal', sans-serif;
         }
         .btn-logout:hover { background: rgba(255, 68, 68, 0.25); transform: translateY(-1px); }
-
         .container { max-width: 1400px; margin: 0 auto; padding: 30px; }
-
         .stats-bar {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -94,12 +84,9 @@
             padding: 20px;
             border-radius: 14px;
             text-align: center;
-            transition: all 0.3s;
         }
-        .stat-card:hover { border-color: rgba(0, 212, 255, 0.5); transform: translateY(-2px); }
         .stat-value { font-size: 30px; font-weight: 900; color: #00d4ff; display: block; }
         .stat-label { color: #8899aa; font-size: 12px; margin-top: 6px; }
-
         .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
         .section-title { font-size: 20px; font-weight: 900; color: #00d4ff; }
         .btn-primary {
@@ -115,8 +102,6 @@
             font-size: 14px;
         }
         .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4); }
-
-        /* بطاقات السيرفرات */
         .servers-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -131,25 +116,11 @@
             cursor: pointer;
             transition: all 0.3s;
             position: relative;
-            overflow: hidden;
         }
-        .server-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #00d4ff, #0066ff);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-        .server-card:hover { border-color: #00d4ff; box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2); transform: translateY(-5px); }
-        .server-card:hover::before { opacity: 1; }
-        .server-icon { font-size: 36px; margin-bottom: 12px; }
+        .server-card:hover { border-color: #00d4ff; transform: translateY(-5px); }
         .server-name { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
         .server-type { color: #8899aa; font-size: 12px; margin-bottom: 10px; }
-        .server-port { color: #00d4ff; font-size: 11px; margin-bottom: 10px; opacity: 0.8; }
-
-        /* حالة السيرفر Online/Offline */
+        .server-port { color: #00d4ff; font-size: 11px; margin-bottom: 10px; }
         .server-status-badge {
             display: inline-flex;
             align-items: center;
@@ -159,36 +130,827 @@
             font-size: 12px;
             font-weight: 800;
         }
-        .server-status-badge.online {
-            background: rgba(0, 255, 136, 0.15);
-            color: #00ff88;
-            border: 1px solid rgba(0, 255, 136, 0.4);
-        }
-        .server-status-badge.offline {
-            background: rgba(255, 68, 68, 0.15);
-            color: #ff6666;
-            border: 1px solid rgba(255, 68, 68, 0.4);
-        }
-        .badge-dot {
-            width: 8px; height: 8px;
-            border-radius: 50%;
-        }
-        .badge-dot.online { background: #00ff88; box-shadow: 0 0 6px #00ff88; animation: pulse-dot 1.2s infinite; }
+        .server-status-badge.online { background: rgba(0, 255, 136, 0.15); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.4); }
+        .server-status-badge.offline { background: rgba(255, 68, 68, 0.15); color: #ff6666; border: 1px solid rgba(255, 68, 68, 0.4); }
+        .badge-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .badge-dot.online { background: #00ff88; }
         .badge-dot.offline { background: #ff4444; }
-        @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
-
-        /* تفاصيل السيرفر */
         .server-detail { display: none; }
         .server-detail.active { display: block; }
-        .detail-header {
+        .detail-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .back-btn {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            color: #00d4ff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            color: #8899aa;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .tab-btn.active { background: linear-gradient(135deg, #00d4ff, #0066ff); color: #000; border-color: transparent; }
+        .console-box {
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            height: 380px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #00ff88;
+            white-space: pre-wrap;
+            margin-bottom: 20px;
+        }
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .btn-action {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 13px;
+        }
+        .btn-start { background: rgba(0, 255, 136, 0.15); color: #00ff88; border: 2px solid rgba(0, 255, 136, 0.4); }
+        .btn-stop { background: rgba(255, 68, 68, 0.15); color: #ff6666; border: 2px solid rgba(255, 68, 68, 0.4); }
+        .btn-restart { background: rgba(255, 165, 0, 0.15); color: #ffaa00; border: 2px solid rgba(255, 165, 0, 0.4); }
+        .btn-delete { background: rgba(255, 68, 68, 0.2); color: #ff4444; border: 2px solid #ff4444; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .stats-widget {
+            background: rgba(0, 212, 255, 0.08);
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stats-widget-label { color: #8899aa; font-size: 11px; }
+        .stats-widget-value { font-size: 18px; font-weight: 900; color: #00d4ff; }
+        .upload-zone {
+            border: 3px dashed rgba(0, 212, 255, 0.35);
+            border-radius: 12px;
+            padding: 35px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(0, 212, 255, 0.04);
+            margin-bottom: 16px;
+        }
+        .upload-zone:hover { border-color: #00d4ff; background: rgba(0, 212, 255, 0.1); }
+        .files-table { width: 100%; border-collapse: collapse; }
+        .files-table th {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 12px;
+            text-align: right;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            font-weight: 800;
+            color: #00d4ff;
+        }
+        .files-table td { padding: 10px; border-bottom: 1px solid rgba(0, 212, 255, 0.08); }
+        .file-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .file-checkbox { width: 16px; height: 16px; cursor: pointer; accent-color: #00d4ff; }
+        .bulk-actions {
+            margin-bottom: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 10px;
+        }
+        .btn-small {
+            padding: 7px 14px;
+            border-radius: 7px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            border: none;
+        }
+        .btn-danger-small { background: rgba(255, 68, 68, 0.15); color: #ff6666; border: 1px solid #ff4444; }
+        .btn-success-small { background: rgba(0, 255, 136, 0.15); color: #00ff88; border: 1px solid #00ff88; }
+        .btn-info-small { background: rgba(0, 212, 255, 0.15); color: #00d4ff; border: 1px solid #00d4ff; }
+        .btn-file {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .btn-view { background: rgba(0, 212, 255, 0.2); color: #00d4ff; }
+        .btn-delete-file { background: rgba(255, 68, 68, 0.2); color: #ff6666; }
+        .editor-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .editor-modal.active { display: flex; }
+        .editor-box {
+            background: rgba(10, 18, 35, 0.99);
+            border: 2px solid #00d4ff;
+            border-radius: 15px;
+            width: 95%;
+            max-width: 900px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .editor-header {
+            padding: 16px 20px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.2);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
         }
-        .back-btn {
+        .editor-filename { color: #00d4ff; font-size: 14px; font-weight: 700; }
+        .editor-content { flex: 1; padding: 16px; overflow: auto; }
+        .editor-content textarea {
+            width: 100%;
+            min-height: 300px;
+            background: #060c18;
+            color: #d0e8f0;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            outline: none;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .modal-close {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            color: #ff6666;
+            font-size: 18px;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+        }
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .confirm-modal.active { display: flex; }
+        .confirm-box {
+            background: rgba(10, 18, 35, 0.99);
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+        }
+        .confirm-btns { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
+        .btn-confirm-yes { background: #ff4444; border: none; color: #fff; padding: 10px 24px; border-radius: 8px; cursor: pointer; font-weight: 800; }
+        .btn-confirm-no { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 10px 24px; border-radius: 8px; cursor: pointer; }
+        .create-file-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .create-file-modal.active { display: flex; }
+        .create-file-box {
+            background: rgba(10, 18, 35, 0.99);
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            border-radius: 15px;
+            padding: 28px;
+            max-width: 420px;
+            width: 90%;
+        }
+        .create-file-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 12px; }
+            .servers-grid { grid-template-columns: 1fr; }
+            .action-buttons { grid-template-columns: 1fr 1fr; }
+            .file-actions { flex-direction: column; }
+        }
+        .spinner {
+            display: inline-block;
+            width: 16px; height: 16px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-top-color: #00d4ff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <canvas id="stars-canvas"></canvas>
+
+    <div class="topbar">
+        <div class="logo">🖥️ OMAR BRO HOST</div>
+        <div class="topbar-right">
+            <div class="user-info">مرحباً، <span id="username">User</span></div>
+            <button class="btn-logout" onclick="logout()">خروج</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- الصفحة الرئيسية -->
+        <div id="homeView">
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <span class="stat-value" id="srvUsed">0/3</span>
+                    <span class="stat-label">السيرفرات المستخدمة</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="accExpiry">30</span>
+                    <span class="stat-label">الأيام المتبقية</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="sysStatus" style="color:#00ff88;">Online</span>
+                    <span class="stat-label">حالة النظام</span>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <div class="section-title">🖥️ سيرفراتي</div>
+                <button class="btn-primary" onclick="createNewServer()">+ إنشاء سيرفر جديد</button>
+            </div>
+
+            <div class="servers-grid" id="serversGrid">
+                <div style="color:#8899aa; text-align:center; padding:40px; grid-column:1/-1;">
+                    <span class="spinner"></span> جاري التحميل...
+                </div>
+            </div>
+        </div>
+
+        <!-- تفاصيل السيرفر -->
+        <div id="serverDetailView" class="server-detail">
+            <div class="detail-header">
+                <button class="back-btn" onclick="goHome()">← العودة</button>
+                <div class="section-title" id="serverTitle">SERVER</div>
+                <div></div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('console')">⚡ الكونسول</button>
+                <button class="tab-btn" onclick="switchTab('files')">📁 الملفات</button>
+            </div>
+
+            <!-- تبويب الكونسول -->
+            <div id="consoleTab">
+                <div class="console-box" id="consoleOutput">في انتظار المخرجات...</div>
+
+                <div class="stats-grid">
+                    <div class="stats-widget"><div class="stats-widget-label">الحالة</div><div class="stats-widget-value" id="statusValue">Offline</div></div>
+                    <div class="stats-widget"><div class="stats-widget-label">الذاكرة</div><div class="stats-widget-value" id="memValue">0 MB</div></div>
+                    <div class="stats-widget"><div class="stats-widget-label">وقت التشغيل</div><div class="stats-widget-value" id="uptimeValue">--</div></div>
+                    <div class="stats-widget"><div class="stats-widget-label">البورت</div><div class="stats-widget-value" id="portValue">--</div></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-action btn-start" onclick="serverAction('start')">▶ تشغيل</button>
+                    <button class="btn-action btn-restart" onclick="serverAction('restart')">⟳ إعادة تشغيل</button>
+                    <button class="btn-action btn-stop" onclick="serverAction('stop')">⏹ إيقاف</button>
+                    <button class="btn-action btn-delete" onclick="confirmDeleteServer()">🗑 حذف السيرفر</button>
+                </div>
+            </div>
+
+            <!-- تبويب الملفات -->
+            <div id="filesTab" style="display: none;">
+                <div class="files-section">
+                    <div class="upload-zone" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+                        <div>📤 اسحب الملفات هنا أو انقر للرفع</div>
+                        <div style="font-size:12px; margin-top:5px;">يدعم ZIP - يتم فك الضغط تلقائياً</div>
+                        <input type="file" id="fileInput" multiple style="display: none;" onchange="uploadFiles(this.files)">
+                    </div>
+
+                    <div class="bulk-actions">
+                        <input type="checkbox" id="selectAll" onchange="toggleSelectAll(this.checked)" class="file-checkbox">
+                        <span style="font-size:13px;">تحديد الكل</span>
+                        <button class="btn-small btn-danger-small" onclick="deleteSelectedFiles()">🗑 حذف المحدد</button>
+                        <button class="btn-small btn-success-small" onclick="installRequirements()">📦 تثبيت المكتبات</button>
+                        <button class="btn-small btn-info-small" onclick="showCreateFileModal()">➕ ملف جديد</button>
+                    </div>
+
+                    <table class="files-table">
+                        <thead>
+                            <tr><th style="width:36px;"></th><th>اسم الملف</th><th>الحجم</th><th>الإجراءات</th></tr>
+                        </thead>
+                        <tbody id="filesList">
+                            <tr><td colspan="4" style="text-align:center; padding:30px;"><span class="spinner"></span> جاري التحميل...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محرر الكود -->
+    <div class="editor-modal" id="editorModal">
+        <div class="editor-box">
+            <div class="editor-header">
+                <div class="editor-filename" id="editorFilename"></div>
+                <div>
+                    <button class="btn-primary" style="padding:5px 12px; font-size:12px;" onclick="saveCurrentFile()">💾 حفظ</button>
+                    <button class="modal-close" onclick="closeEditor()">✕</button>
+                </div>
+            </div>
+            <div class="editor-content">
+                <textarea id="codeArea" spellcheck="false" placeholder="محتوى الملف..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال تأكيد -->
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <div class="confirm-title" id="confirmTitle" style="font-size:18px; font-weight:900;">تأكيد</div>
+            <div class="confirm-msg" id="confirmMsg" style="margin:15px 0; color:#8899aa;">هل أنت متأكد؟</div>
+            <div class="confirm-btns">
+                <button class="btn-confirm-yes" id="confirmYesBtn" onclick="executeConfirm()">تأكيد</button>
+                <button class="btn-confirm-no" onclick="closeConfirm()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال إنشاء ملف -->
+    <div class="create-file-modal" id="createFileModal">
+        <div class="create-file-box">
+            <div class="create-file-title" style="color:#00d4ff; font-size:18px; font-weight:900; margin-bottom:15px;">➕ إنشاء ملف جديد</div>
+            <input type="text" class="create-file-input" id="newFileName" placeholder="اسم الملف (مثال: main.py)">
+            <textarea class="create-file-input" id="newFileContent" rows="4" placeholder="محتوى الملف (اختياري)..."></textarea>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button class="btn-primary" style="padding:8px 20px;" onclick="createNewFile()">إنشاء</button>
+                <button class="btn-confirm-no" onclick="closeCreateFileModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        let currentServer = null;
+        let pollInterval = null;
+        let currentEditingFile = null;
+        let confirmCallback = null;
+
+        function showToast(msg, type = 'info', duration = 3500) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = 'toast ' + type;
+            toast.style.display = 'block';
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => toast.style.display = 'none', duration);
+        }
+
+        function showConfirm(title, msg, callback) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMsg').textContent = msg;
+            confirmCallback = callback;
+            document.getElementById('confirmModal').classList.add('active');
+        }
+
+        function executeConfirm() {
+            closeConfirm();
+            if (confirmCallback) confirmCallback();
+        }
+
+        function closeConfirm() {
+            document.getElementById('confirmModal').classList.remove('active');
+            confirmCallback = null;
+        }
+
+        async function checkAuth() {
+            try {
+                const res = await fetch('/api/current_user');
+                const data = await res.json();
+                if (!data.success) {
+                    window.location.replace('/login');
+                    return;
+                }
+                document.getElementById('username').textContent = data.username;
+                loadServers();
+            } catch(e) {
+                window.location.replace('/login');
+            }
+        }
+
+        async function loadServers() {
+            const res = await fetch('/api/servers');
+            const data = await res.json();
+            if (!data.success) return;
+
+            document.getElementById('srvUsed').textContent = `${data.stats.used}/${data.stats.total}`;
+            document.getElementById('accExpiry').textContent = data.stats.expiry;
+
+            const grid = document.getElementById('serversGrid');
+            if (data.servers.length === 0) {
+                grid.innerHTML = '<div style="color:#8899aa; text-align:center; padding:60px;">لا توجد سيرفرات. أنشئ سيرفراً جديداً!</div>';
+                return;
+            }
+
+            grid.innerHTML = '';
+            data.servers.forEach(srv => {
+                const isOnline = srv.status === 'Running';
+                const card = document.createElement('div');
+                card.className = 'server-card';
+                card.innerHTML = `
+                    <div class="server-name">🖥️ ${escapeHtml(srv.title)}</div>
+                    <div class="server-type">${escapeHtml(srv.subtitle)}</div>
+                    <div class="server-port">🔌 Port: ${srv.port || 'N/A'}</div>
+                    <div class="server-status-badge ${isOnline ? 'online' : 'offline'}">
+                        <span class="badge-dot ${isOnline ? 'online' : 'offline'}"></span>
+                        ${isOnline ? 'يعمل' : 'متوقف'}
+                    </div>
+                `;
+                card.onclick = () => openServer(srv);
+                grid.appendChild(card);
+            });
+        }
+
+        function openServer(srv) {
+            currentServer = srv;
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('serverDetailView').classList.add('active');
+            document.getElementById('serverTitle').textContent = srv.title;
+            switchTab('console');
+            startPolling();
+        }
+
+        function goHome() {
+            document.getElementById('homeView').style.display = 'block';
+            document.getElementById('serverDetailView').classList.remove('active');
+            if (pollInterval) clearInterval(pollInterval);
+            loadServers();
+        }
+
+        function switchTab(tab) {
+            document.getElementById('consoleTab').style.display = tab === 'console' ? 'block' : 'none';
+            document.getElementById('filesTab').style.display = tab === 'files' ? 'block' : 'none';
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', (i === 0 && tab === 'console') || (i === 1 && tab === 'files'));
+            });
+            if (tab === 'files') loadFiles();
+        }
+
+        function startPolling() {
+            if (pollInterval) clearInterval(pollInterval);
+            fetchStats();
+            pollInterval = setInterval(fetchStats, 3000);
+        }
+
+        async function fetchStats() {
+            if (!currentServer) return;
+            try {
+                const res = await fetch(`/api/server/stats/${currentServer.folder}`);
+                const data = await res.json();
+                if (!data.success) return;
+
+                const consoleBox = document.getElementById('consoleOutput');
+                const logs = data.logs || 'في انتظار المخرجات...';
+                consoleBox.textContent = logs;
+                consoleBox.scrollTop = consoleBox.scrollHeight;
+
+                document.getElementById('statusValue').textContent = data.status === 'Running' ? '✅ يعمل' : '⏹ متوقف';
+                document.getElementById('memValue').textContent = data.mem || '0 MB';
+                document.getElementById('uptimeValue').textContent = data.uptime || '--';
+                document.getElementById('portValue').textContent = data.port || '--';
+            } catch(e) {}
+        }
+
+        async function serverAction(action) {
+            if (action === 'delete') { confirmDeleteServer(); return; }
+            
+            showToast(`⏳ جاري ${action === 'start' ? 'التشغيل' : action === 'stop' ? 'الإيقاف' : 'إعادة التشغيل'}...`, 'info');
+            
+            const res = await fetch(`/api/server/action/${currentServer.folder}/${action}`, { method: 'POST' });
+            const data = await res.json();
+            
+            if (data.success) {
+                showToast(data.message, 'success');
+                setTimeout(() => fetchStats(), 1000);
+            } else {
+                showToast('❌ ' + (data.message || 'حدث خطأ'), 'error');
+            }
+        }
+
+        function confirmDeleteServer() {
+            showConfirm('🗑️ حذف السيرفر', 'هل أنت متأكد من حذف السيرفر نهائياً؟ لا يمكن التراجع!', async () => {
+                try {
+                    showToast('⏳ جاري حذف السيرفر...', 'info');
+                    const res = await fetch(`/api/server/action/${currentServer.folder}/delete`, { method: 'POST' });
+                    const data = await res.json();
+                    if (data.success) {
+                        showToast('🗑️ تم حذف السيرفر بنجاح', 'success');
+                        if (pollInterval) clearInterval(pollInterval);
+                        currentServer = null;
+                        setTimeout(() => goHome(), 800);
+                    } else {
+                        showToast('❌ ' + (data.message || 'فشل الحذف'), 'error');
+                    }
+                } catch(e) {
+                    showToast('❌ خطأ: ' + e.message, 'error');
+                }
+            });
+        }
+
+        async function loadFiles() {
+            const tbody = document.getElementById('filesList');
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;"><span class="spinner"></span> جاري التحميل...</td></tr>';
+            
+            const res = await fetch(`/api/files/list/${currentServer.folder}`);
+            const files = await res.json();
+            
+            if (files.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#8899aa;">لا توجد ملفات</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = files.map(f => `
+                <tr>
+                    <td><input type="checkbox" class="file-checkbox select-file" value="${escapeHtml(f.name)}"></td>
+                    <td><span style="font-weight:700;">${f.is_dir ? '📁' : '📄'} ${escapeHtml(f.name)}</span></td>
+                    <td>${f.size}</td>
+                    <td class="file-actions">
+                        ${!f.is_dir ? `<button class="btn-file btn-view" onclick="viewFile('${escapeHtml(f.name)}')">✏️ تعديل</button>` : ''}
+                        <button class="btn-file btn-delete-file" onclick="deleteFile('${escapeHtml(f.name)}')">🗑️ حذف</button>
+                    </td>
+                 </tr>
+            `).join('');
+            document.getElementById('selectAll').checked = false;
+        }
+
+        function toggleSelectAll(checked) {
+            document.querySelectorAll('.select-file').forEach(cb => cb.checked = checked);
+        }
+
+        async function deleteSelectedFiles() {
+            const selected = Array.from(document.querySelectorAll('.select-file:checked')).map(cb => cb.value);
+            if (selected.length === 0) {
+                showToast('⚠️ الرجاء تحديد ملفات أولاً', 'warning');
+                return;
+            }
+            
+            showConfirm('🗑️ حذف الملفات', `هل تريد حذف ${selected.length} ملف؟`, async () => {
+                try {
+                    showToast('⏳ جاري الحذف...', 'info');
+                    const res = await fetch(`/api/files/delete/${currentServer.folder}`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ names: selected })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        showToast(data.message, 'success');
+                        loadFiles();
+                    } else {
+                        showToast('❌ ' + (data.message || 'فشل الحذف'), 'error');
+                    }
+                } catch(e) {
+                    showToast('❌ خطأ: ' + e.message, 'error');
+                }
+            });
+        }
+
+        async function deleteFile(filename) {
+            showConfirm('🗑️ حذف الملف', `هل تريد حذف "${filename}"؟`, async () => {
+                try {
+                    const res = await fetch(`/api/files/delete/${currentServer.folder}`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ names: [filename] })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        showToast(`✅ تم حذف "${filename}"`, 'success');
+                        loadFiles();
+                    } else {
+                        showToast('❌ ' + (data.message || 'فشل الحذف'), 'error');
+                    }
+                } catch(e) {
+                    showToast('❌ خطأ: ' + e.message, 'error');
+                }
+            });
+        }
+
+        async function uploadFiles(files) {
+            if (!files || files.length === 0) return;
+            showToast(`📤 جاري رفع ${files.length} ملف...`, 'info');
+            
+            const fd = new FormData();
+            for (let f of files) fd.append('files[]', f);
+            
+            const res = await fetch(`/api/files/upload/${currentServer.folder}`, { method: 'POST', body: fd });
+            const data = await res.json();
+            
+            if (data.success) {
+                showToast(data.message, 'success');
+                loadFiles();
+            } else {
+                showToast('❌ ' + (data.message || 'فشل الرفع'), 'error');
+            }
+            document.getElementById('fileInput').value = '';
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            uploadFiles(e.dataTransfer.files);
+        }
+
+        async function installRequirements() {
+            showToast('📦 جاري تثبيت المكتبات...', 'info');
+            const res = await fetch(`/api/server/install/${currentServer.folder}`, { method: 'POST' });
+            const data = await res.json();
+            showToast(data.message, data.success ? 'success' : 'error');
+        }
+
+        async function viewFile(filename) {
+            currentEditingFile = filename;
+            document.getElementById('editorFilename').textContent = '📄 ' + filename;
+            document.getElementById('codeArea').value = 'جاري التحميل...';
+            document.getElementById('editorModal').classList.add('active');
+            
+            const res = await fetch(`/api/files/content/${currentServer.folder}/${filename}`);
+            const data = await res.json();
+            document.getElementById('codeArea').value = data.content || '';
+        }
+
+        async function saveCurrentFile() {
+            if (!currentEditingFile) return;
+            const content = document.getElementById('codeArea').value;
+            
+            const res = await fetch(`/api/files/save/${currentServer.folder}/${currentEditingFile}`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ content })
+            });
+            const data = await res.json();
+            showToast(data.message || (data.success ? '✅ تم الحفظ' : '❌ فشل الحفظ'), data.success ? 'success' : 'error');
+        }
+
+        function closeEditor() {
+            document.getElementById('editorModal').classList.remove('active');
+        }
+
+        function showCreateFileModal() {
+            document.getElementById('newFileName').value = '';
+            document.getElementById('newFileContent').value = '';
+            document.getElementById('createFileModal').classList.add('active');
+        }
+
+        function closeCreateFileModal() {
+            document.getElementById('createFileModal').classList.remove('active');
+        }
+
+        async function createNewFile() {
+            const filename = document.getElementById('newFileName').value.trim();
+            const content = document.getElementById('newFileContent').value;
+            
+            if (!filename) {
+                showToast('⚠️ أدخل اسم الملف', 'warning');
+                return;
+            }
+            
+            const res = await fetch(`/api/files/create/${currentServer.folder}`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ filename, content })
+            });
+            const data = await res.json();
+            
+            if (data.success) {
+                showToast(data.message, 'success');
+                closeCreateFileModal();
+                loadFiles();
+            } else {
+                showToast('❌ ' + (data.message || 'فشل الإنشاء'), 'error');
+            }
+        }
+
+        async function createNewServer() {
+            const name = prompt('أدخل اسم السيرفر الجديد:');
+            if (!name || !name.trim()) return;
+            
+            showToast('⏳ جاري إنشاء السيرفر...', 'info');
+            const res = await fetch('/api/server/add', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ name: name.trim() })
+            });
+            const data = await res.json();
+            
+            if (data.success) {
+                showToast(data.message, 'success');
+                loadServers();
+            } else {
+                showToast('❌ ' + (data.message || 'فشل الإنشاء'), 'error');
+            }
+        }
+
+        async function logout() {
+            showConfirm('تسجيل الخروج', 'هل تريد تسجيل الخروج؟', async () => {
+                try {
+                    await fetch('/api/logout', { method: 'POST' });
+                } catch(e) {}
+                sessionStorage.clear();
+                localStorage.clear();
+                window.location.replace('/login');
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                if (document.getElementById('editorModal').classList.contains('active')) {
+                    e.preventDefault();
+                    saveCurrentFile();
+                }
+            }
+            if (e.key === 'Escape') {
+                closeEditor();
+                closeConfirm();
+                closeCreateFileModal();
+            }
+        });
+
+        checkAuth();
+
+        // خلفية النجوم
+        (function() {
+            const canvas = document.getElementById('stars-canvas');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            function initStars() {
+                stars = [];
+                for (let i = 0; i < 180; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                        r: Math.random() * 1.8 + 0.3, alpha: Math.random() * 0.7 + 0.3,
+                        speed: Math.random() * 0.3 + 0.05, twinkle: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+            function drawStars() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+                grad.addColorStop(0, '#040812'); grad.addColorStop(0.5, '#0a1428'); grad.addColorStop(1, '#0d1f3c');
+                ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                stars.forEach(s => {
+                    s.twinkle += 0.02;
+                    const alpha = s.alpha * (0.6 + 0.4 * Math.sin(s.twinkle));
+                    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(200, 230, 255, ${alpha})`;
+                    ctx.fill();
+                    s.y += s.speed;
+                    if (s.y > canvas.height) { s.y = 0; s.x = Math.random() * canvas.width; }
+                });
+            }
+            function animate() { drawStars(); requestAnimationFrame(animate); }
+            window.addEventListener('resize', () => { resize(); initStars(); });
+            resize(); initStars(); animate();
+        })();
+    </script>
+</body>
+</html>        .back-btn {
             background: rgba(0, 212, 255, 0.1);
             border: 2px solid rgba(0, 212, 255, 0.3);
             color: #00d4ff;
